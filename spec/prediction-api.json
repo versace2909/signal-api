@@ -1,0 +1,399 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "Car Rental Price Prediction API",
+        "description": "Predict and explain competitor rental-car pricing using trained market models.",
+        "version": "3.0.0"
+    },
+    "paths": {
+        "/": {
+            "get": {
+                "tags": ["Health"],
+                "summary": "Root",
+                "operationId": "root__get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "tags": ["Health"],
+                "summary": "Health",
+                "operationId": "health_health_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    }
+                }
+            }
+        },
+        "/info": {
+            "get": {
+                "tags": ["Info"],
+                "summary": "Info",
+                "operationId": "info_info_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    }
+                }
+            }
+        },
+        "/locations": {
+            "get": {
+                "tags": ["Info"],
+                "summary": "Get Locations",
+                "operationId": "get_locations_locations_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    }
+                }
+            }
+        },
+        "/competitors": {
+            "get": {
+                "tags": ["Info"],
+                "summary": "Get Competitors",
+                "operationId": "get_competitors_competitors_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    }
+                }
+            }
+        },
+        "/predict": {
+            "post": {
+                "tags": ["Prediction"],
+                "summary": "Predict",
+                "description": "Predict pricing for one competitor at the requested pickup date.\nReturns current forecast plus 7/14/30-day projections, recommendation, and context.",
+                "operationId": "predict_predict_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PredictRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/predict/market": {
+            "post": {
+                "tags": ["Prediction"],
+                "summary": "Predict Market",
+                "description": "Compare all known competitors for a market/date/category combination.\nReturns market summary, competitor prices, and optional demand context.",
+                "operationId": "predict_market_predict_market_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MarketRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/predict/trend": {
+            "post": {
+                "tags": ["Prediction"],
+                "summary": "Predict Trend",
+                "description": "Return price curve checkpoints from today to pickup date with context.",
+                "operationId": "predict_trend_predict_trend_post",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PredictRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/weather/{iata}/{date}": {
+            "get": {
+                "tags": ["Context"],
+                "summary": "Get Weather",
+                "description": "Return forecast or climate-normal weather for an airport and date.",
+                "operationId": "get_weather_weather__iata___date__get",
+                "parameters": [
+                    {
+                        "name": "iata",
+                        "in": "path",
+                        "required": true,
+                        "schema": { "type": "string", "title": "Iata" }
+                    },
+                    {
+                        "name": "date",
+                        "in": "path",
+                        "required": true,
+                        "schema": { "type": "string", "title": "Date" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/events/{iata}/{date}": {
+            "get": {
+                "tags": ["Context"],
+                "summary": "Get Events Endpoint",
+                "description": "Return event context for an airport and date.",
+                "operationId": "get_events_endpoint_events__iata___date__get",
+                "parameters": [
+                    {
+                        "name": "iata",
+                        "in": "path",
+                        "required": true,
+                        "schema": { "type": "string", "title": "Iata" }
+                    },
+                    {
+                        "name": "date",
+                        "in": "path",
+                        "required": true,
+                        "schema": { "type": "string", "title": "Date" }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    },
+                    "422": {
+                        "description": "Validation Error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HTTPValidationError"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/options": {
+            "get": {
+                "tags": ["Info"],
+                "summary": "Get Options",
+                "description": "Return all selectable request options for prediction endpoints.",
+                "operationId": "get_options_options_get",
+                "responses": {
+                    "200": {
+                        "description": "Successful Response",
+                        "content": { "application/json": { "schema": {} } }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "HTTPValidationError": {
+                "properties": {
+                    "detail": {
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationError"
+                        },
+                        "type": "array",
+                        "title": "Detail"
+                    }
+                },
+                "type": "object",
+                "title": "HTTPValidationError"
+            },
+            "MarketRequest": {
+                "properties": {
+                    "location": {
+                        "type": "string",
+                        "title": "Location",
+                        "example": "Melbourne Airport"
+                    },
+                    "pickup_date": {
+                        "type": "string",
+                        "title": "Pickup Date",
+                        "example": "2026-05-15"
+                    },
+                    "rental_duration": {
+                        "type": "integer",
+                        "title": "Rental Duration",
+                        "default": 3
+                    },
+                    "car_category": {
+                        "type": "string",
+                        "title": "Car Category",
+                        "default": "Economy"
+                    },
+                    "include_context": {
+                        "type": "boolean",
+                        "title": "Include Context",
+                        "description": "Include weather and events context",
+                        "default": true
+                    }
+                },
+                "type": "object",
+                "required": ["location", "pickup_date"],
+                "title": "MarketRequest"
+            },
+            "PredictRequest": {
+                "properties": {
+                    "competitor": {
+                        "type": "string",
+                        "title": "Competitor",
+                        "example": "Avis"
+                    },
+                    "location": {
+                        "type": "string",
+                        "title": "Location",
+                        "example": "Sydney Airport"
+                    },
+                    "pickup_date": {
+                        "type": "string",
+                        "title": "Pickup Date",
+                        "example": "2026-05-15"
+                    },
+                    "rental_duration": {
+                        "type": "integer",
+                        "maximum": 30.0,
+                        "minimum": 1.0,
+                        "title": "Rental Duration",
+                        "default": 3
+                    },
+                    "car_category": {
+                        "type": "string",
+                        "title": "Car Category",
+                        "default": "Economy",
+                        "example": "Economy"
+                    },
+                    "car_brand": {
+                        "type": "string",
+                        "title": "Car Brand",
+                        "default": "toyota",
+                        "example": "toyota"
+                    },
+                    "fuel_type": {
+                        "type": "string",
+                        "title": "Fuel Type",
+                        "default": "PETROL"
+                    },
+                    "transmission": {
+                        "type": "string",
+                        "title": "Transmission",
+                        "default": "AUTOMATIC"
+                    },
+                    "mileage_type": {
+                        "type": "string",
+                        "title": "Mileage Type",
+                        "default": "UNLIMITED"
+                    },
+                    "your_base_price": {
+                        "anyOf": [{ "type": "number" }, { "type": "null" }],
+                        "title": "Your Base Price",
+                        "description": "Your current base price (for recommendation comparison)"
+                    }
+                },
+                "type": "object",
+                "required": ["competitor", "location", "pickup_date"],
+                "title": "PredictRequest"
+            },
+            "ValidationError": {
+                "properties": {
+                    "loc": {
+                        "items": {
+                            "anyOf": [
+                                { "type": "string" },
+                                { "type": "integer" }
+                            ]
+                        },
+                        "type": "array",
+                        "title": "Location"
+                    },
+                    "msg": { "type": "string", "title": "Message" },
+                    "type": { "type": "string", "title": "Error Type" },
+                    "input": { "title": "Input" },
+                    "ctx": { "type": "object", "title": "Context" }
+                },
+                "type": "object",
+                "required": ["loc", "msg", "type"],
+                "title": "ValidationError"
+            }
+        }
+    }
+}
