@@ -5,7 +5,7 @@ from alembic import context
 from sqlalchemy.ext.asyncio import create_async_engine
 
 # Import all models so Alembic can detect them
-from app.models import User  # noqa: F401
+from app.models import User, Configuration  # noqa: F401
 from app.database import Base
 from app.config import settings
 
